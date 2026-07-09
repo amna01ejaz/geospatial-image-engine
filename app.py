@@ -58,7 +58,7 @@ geospatial_df = generate_geospatial_stream()
 
 st.subheader("1. Inbound Satellite Remote-Sensing Ledger")
 st.write("Continuous coordinates telemetry capturing vegetation indexes and environmental markers:")
-st.dataframe(geospatial_df, use_container_width=True)
+st.dataframe(geospatial_df, width="stretch")
 
 # 4. Feature Engineering & Environmental Anomaly Matrix
 st.write("---")
@@ -88,18 +88,18 @@ with col1:
     )
     # Improve visual spacing to match geographic coordinate orientations
     fig.update_layout(xaxis_title="Longitude Coordinate", yaxis_title="Latitude Coordinate")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 with col2:
     st.write("### Critical Resource Allocation Index")
     critical_zones = geospatial_df[geospatial_df["EcologicalStatus"] == "Severe Aridity / Stress"]
     st.write(f"System identified **{len(critical_zones)} high-stress quadrants** requiring immediate field intervention:")
-    st.dataframe(critical_zones, use_container_width=True)
+    st.dataframe(critical_zones, width="stretch")
 
 # 5. Automated AI Agritech Playbook Formulation
 st.write("---")
 st.subheader("3. Autonomous Regional Remediation Strategy Center")
-st.write("Isolate a high-stress spatial coordinate to direct AI generation of automated land recovery strategies:")
+st.write("Select a high-stress spatial coordinate to direct AI generation of automated land recovery strategies:")
 
 selected_zone = st.selectbox("Select target high-stress land sector ID:", critical_zones["ZoneID"].unique())
 target_zone_profile = critical_zones[critical_zones["ZoneID"] == selected_zone].iloc[0]
